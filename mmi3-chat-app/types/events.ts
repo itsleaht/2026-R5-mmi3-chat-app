@@ -2,7 +2,7 @@ export type User =  {
   id: string,
   username: string,
   avatar: string,
-  color: string,
+  color: string, 
 }
 
 export type Message = {
@@ -20,6 +20,8 @@ export type Info = {
 export type ServerToClientEvents = {
   welcome: (payload: Info) => void,
   user_list: (payload: { list: User[] }) => void,
+  user_join: (payload: { user: User }) => void,
+  user_update: (payload: { user: User }) => void,
   typing_user_list: (payload: { list: string[] }) => void,
   message_list: (payload: { list:  Message[] }) => void,
   receive_message: (payload: { message: Message }) => void,

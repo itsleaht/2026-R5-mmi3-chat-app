@@ -13,7 +13,7 @@ function UserList({ userList }: UserListProps) {
                         <div>
                             <img className="size-10 rounded-box" alt="" src={user.avatar}/>
                         </div>
-                        : <div className="size-10"></div>
+                        : <div className="size-10 rounded-box bg-amber-600"></div>
                     }
                     <div className="list-col-grow">
                         <div>{user.username}</div>

@@ -3,11 +3,11 @@ import './App.css'
 import { useSocket } from './contexts/SocketContext'
 import { useUserStore } from './store/userStore'
 import { UserList } from './components/UserList'
-import { UserJoin } from './components/UserJoin'
 import { TypeMessage } from './components/TypeMessage'
 import { useMessageStore } from './store/messageStore'
 import { MessageList } from './components/MessageList'
 import { Layout } from './components/Layout'
+import { Topbar } from './components/Topbar'
 
 function App() {
   const socket = useSocket()
@@ -54,7 +54,7 @@ function App() {
   return (
     <Layout
       topBar={
-        <UserJoin />
+        <Topbar />
       }
       sideBar={
         <UserList userList={users} />

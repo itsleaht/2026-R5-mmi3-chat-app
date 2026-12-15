@@ -29,7 +29,9 @@ io.on('connection', (socket) => {
         
         Logger.creation(`Created new user with id:${addedUser.id} and username:${addedUser.username}`);
 
-        io.emit('user_list',getUserList())
+        socket.emit('user_join', { user: addedUser });
+
+        io.emit('user_list', getUserList())
         Logger.broadcast('user_list');
     })
     
@@ -41,6 +43,8 @@ io.on('connection', (socket) => {
         }
 
         Logger.update(`Updated user with id:${updatedUser.id}`)
+
+        socket.emit('user_update', { user: updatedUser });
 
         io.emit('user_list',getUserList())
         Logger.broadcast('user_list');
