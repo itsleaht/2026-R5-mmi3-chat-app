@@ -9,7 +9,7 @@ type LayoutProps = {
 
 function Layout({ topBar, bottomBar, sideBar, children }: LayoutProps) {
     return (
-        <div className={style.layout}>
+        <div className={style.container}>
             <div className={style.topBar}>{ topBar }</div>
             <div className={style.sideBar}>{ sideBar }</div>
             <div className={style.content}>{ children }</div>

@@ -1,7 +1,7 @@
 import type { ReactEventHandler } from "react"
 
 type ButtonProps = {
-    onClick: ReactEventHandler<HTMLButtonElement>,
+    onClick: ReactEventHandler<HTMLButtonElement>
     children?: React.ReactNode
 }
 

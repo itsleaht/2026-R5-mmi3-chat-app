@@ -17,6 +17,7 @@ export const Message = (props: MessageProps) => {
             )}
             <div>
                 { message.content }
+                
             </div>
             <span className="text-sm opacity-50">{ timestamp }</span>
         </div>

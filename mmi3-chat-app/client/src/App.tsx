@@ -8,10 +8,12 @@ import { useMessageStore } from './store/messageStore'
 import { MessageList } from './components/MessageList'
 import { Layout } from './components/Layout'
 import { Topbar } from './components/Topbar'
+import { UserConnect } from './components/UserConnect'
 
 function App() {
   const socket = useSocket()
   const setUsers = useUserStore((state) => state.setUsers)
+  const user = useUserStore((state) => state.user)
   const users = useUserStore((state) => state.users)
   const addMessage = useMessageStore((state) => state.addMessage)
   const setMessages = useMessageStore((state) => state.setMessages)
@@ -54,13 +56,15 @@ function App() {
   return (
     <Layout
       topBar={
-        <Topbar />
+        <Topbar>
+          <UserConnect />
+        </Topbar>
       }
       sideBar={
         <UserList userList={users} />
       }
       bottomBar={
-        <TypeMessage />
+        <TypeMessage disabled={user === undefined} />
       }>
         <MessageList messageList={messages} />
       </Layout>
