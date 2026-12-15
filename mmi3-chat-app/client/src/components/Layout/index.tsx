@@ -8,10 +8,9 @@ type LayoutProps = {
 }
 
 function Layout({ topBar, bottomBar, sideBar, children }: LayoutProps) {
-
     return (
-        <div className={[style.container, 'monautreclasse1', 'monautreclasse2'].join(' ')}>
-            <div className={`${style.topBar} monAutreClasse1`}>{ topBar }</div>
+        <div className={style.layout}>
+            <div className={style.topBar}>{ topBar }</div>
             <div className={style.sideBar}>{ sideBar }</div>
             <div className={style.content}>{ children }</div>
             <div className={style.bottomBar}>{ bottomBar }</div>
